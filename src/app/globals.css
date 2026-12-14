@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/* ============================================================
+   SAVOUR HOUSE — Design System
+   Premium Contemporary African Dining
+   ============================================================ */
+
+@theme {
+  /* Brand palette — African-inspired, refined */
+  --color-forest: #173D32;        /* Deep forest green — primary */
+  --color-forest-light: #1F5142;
+  --color-forest-dark: #0F2A22;
+
+  --color-cream: #F6F0E6;         /* Warm cream — dominant background */
+  --color-cream-light: #FBF7F0;
+  --color-cream-dark: #ECE3D2;
+
+  --color-terracotta: #A94F32;    /* Burnt terracotta — warmth */
+  --color-terracotta-light: #C4694A;
+  --color-terracotta-dark: #8A3F26;
+
+  --color-gold: #C5A46D;          /* Muted antique gold — accents */
+  --color-gold-light: #D8BC8A;
+  --color-gold-dark: #A88947;
+
+  --color-charcoal: #24231F;      /* Charcoal — body text */
+  --color-charcoal-light: #3A3833;
+  --color-charcoal-muted: #6B675F;
+
+  /* Typography */
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* Spacing & rhythm */
+  --container-max: 1280px;
+
+  /* Easing curves */
+  --ease-elegant: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================
+   Base styles
+   ============================================================ */
+
+* {
+  border-color: var(--color-cream-dark);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv01", "cv02";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-gold);
+  color: var(--color-forest);
+}
+
+/* ============================================================
+   Typography utilities
+   ============================================================ */
+
+.font-serif {
+  font-family: var(--font-serif);
+  font-feature-settings: "liga", "dlig";
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+/* ============================================================
+   Component utilities
+   ============================================================ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-forest);
+  color: var(--color-cream);
+  padding: 0.875rem 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.4s var(--ease-elegant);
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary:hover {
+  background: var(--color-forest-dark);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  color: var(--color-cream);
+  border: 1px solid var(--color-cream);
+  padding: 0.875rem 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: all 0.4s var(--ease-elegant);
+  border-radius: 2px;
+}
+
+.btn-secondary:hover {
+  background: var(--color-cream);
+  color: var(--color-forest);
+}
+
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--color-gold);
+  color: var(--color-forest);
+  padding: 0.875rem 1.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.4s var(--ease-elegant);
+  border-radius: 2px;
+}
+
+.btn-gold:hover {
+  background: var(--color-gold-light);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   Animations
+   ============================================================ */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scroll-indicator {
+  0% { transform: translateY(0); opacity: 0; }
+  40% { opacity: 1; }
+  80% { transform: translateY(14px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.is-visible {
+  animation: fade-up 0.9s var(--ease-elegant) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Scrollbar
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-forest);
+  border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-forest-dark);
+}
